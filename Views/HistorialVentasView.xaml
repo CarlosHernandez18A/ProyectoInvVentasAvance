@@ -1,0 +1,99 @@
+﻿<UserControl x:Class="Inv_Ventas_Pro.Views.HistorialVentasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Inv_Ventas_Pro.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Border BorderBrush="#CCCCCC"
+    BorderThickness="1"
+    Margin="15"
+    Padding="20">
+
+        <Grid>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Encabezado -->
+            <TextBlock Text="Historial de Ventas"
+               FontSize="22"
+               FontWeight="Bold"
+               Margin="0,0,0,15"/>
+
+            <!-- Filtros -->
+            <Grid Grid.Row="1" Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Desde:" VerticalAlignment="Center"/>
+                <DatePicker Grid.Column="1"
+                    SelectedDate="{Binding FechaInicio}"/>
+
+                <TextBlock Grid.Column="3"
+                   Text="Cliente:"
+                   VerticalAlignment="Center"/>
+
+                <ComboBox Grid.Column="4"
+                  ItemsSource="{Binding Clientes}"
+                  SelectedItem="{Binding ClienteSeleccionado}"
+                  DisplayMemberPath="Nombre"
+                  Height="30"/>
+
+            </Grid>
+
+            <!-- DataGrid -->
+            <DataGrid Grid.Row="2"
+              ItemsSource="{Binding VentasFiltradas}"
+              AutoGenerateColumns="False"
+              CanUserAddRows="False"
+              RowHeight="35"
+              ColumnHeaderHeight="40"
+              FontSize="13"
+              AlternatingRowBackground="#FAFAFA"
+              GridLinesVisibility="Horizontal">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Factura"
+                                Binding="{Binding NumeroFactura}"
+                                Width="120"/>
+
+                    <DataGridTextColumn Header="Fecha"
+                                Binding="{Binding Fecha, StringFormat=dd/MM/yyyy}"
+                                Width="120"/>
+
+                    <DataGridTextColumn Header="Cliente"
+                                Binding="{Binding Cliente.Nombre}"
+                                Width="*"/>
+
+                    <DataGridTextColumn Header="Subtotal"
+                                Binding="{Binding Subtotal}"
+                                Width="120"/>
+
+                    <DataGridTextColumn Header="Impuesto"
+                                Binding="{Binding Impuesto}"
+                                Width="120"/>
+
+                    <DataGridTextColumn Header="Total"
+                                Binding="{Binding Total}"
+                                Width="120"/>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Grid>
+
+    </Border>
+</UserControl>

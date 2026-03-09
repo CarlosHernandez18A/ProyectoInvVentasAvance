@@ -1,0 +1,48 @@
+﻿<Window x:Class="Inv_Ventas_Pro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Inv_Ventas_Pro.ViewModels"
+        xmlns:views="clr-namespace:Inv_Ventas_Pro.Views"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="600" Width="1000">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:ConfiguracionViewModel}">
+            <views:ConfiguracionView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:ConfVentaViewModel}">
+            <views:ConfVentaView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:GestionProViewModel}">
+            <views:GestionProView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:HistorialVentasViewModel}">
+            <views:HistorialVentasView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:NuevaVentaViewModel}">
+            <views:NuevaVentaView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:ProdMasVendidosViewModel}">
+            <views:ProdMasVendidosView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:UserForSignUpViewModel}">
+            <views:UserForSignUpView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:UserLoginViewModel}">
+            <views:UserLoginView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <ContentControl Content="{Binding CurrentViewModel}"/>
+    </Grid>
+</Window>
